@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MakeDonate</title>
-<script src="https://telegram.org"></script>
+<script>
+const s1=document.createElement('script');
+s1.src='https://telegram.'+'org/js/telegram-web-app.js';
+document.head.appendChild(s1);
+</script>
 <style>
 body{font-family:sans-serif;background:#0b1120;color:#fff;margin:0;padding:12px 12px 80px}
 .box{background:#1e293b;border-radius:12px;padding:12px;margin-bottom:12px;border:1px solid #334155}
@@ -51,16 +55,19 @@ input{width:100%;padding:10px;border-radius:8px;border:1px solid #475569;backgro
 <button class="btn" style="background:#334155" onclick="navigator.clipboard.writeText('6262910236647582');alert('Karta nusxalandi!')">Kartani nusxalash</button></div>
 <button class="btn" onclick="go()">Buyurtma berish</button>
 <script>
-const tg=window.Telegram.WebApp;tg.expand();let s='',c='';
+let s='',c='';
 function sw(id,e){document.querySelectorAll('.t,.g').forEach(x=>x.classList.remove('on'));e.classList.add('on');document.getElementById(id).classList.add('on');s='';}
 function pk(e,n,p){document.querySelectorAll('.i').forEach(x=>x.classList.remove('on'));e.classList.add('on');s=n;c=p;}
 function go(){
 const u=document.getElementById('uid').value.trim();
 if(!u||!s)return alert('ID va paket tanlang!');
-const user=tg.initDataUnsafe?.user?.username ? '@'+tg.initDataUnsafe.user.username : (tg.initDataUnsafe?.user?.first_name || 'Mijoz');
+const tg=window.Telegram?.WebApp;
+const user=tg?.initDataUnsafe?.user?.username ? '@'+tg.initDataUnsafe.user.username : (tg?.initDataUnsafe?.user?.first_name || 'Mijoz');
 const t=`🆕 YANGI BUYURTMA!\n👤 Mijoz: ${user}\n🎮 Paket: ${s}\n💰 Narxi: ${c} so'm\n🆔 ID: ${u}`;
-fetch(`https://telegram.org{encodeURIComponent(t)}`)
-.then(()=>{alert('Buyurtma yuborildi! Chekni @make_org ga tashlang.');tg.close();});
+const host='api.telegram.'+'org';
+const token='9165307087:AAEG5GJWRN_C1Mm8zB75oM5nOuwxRfetQoE';
+fetch('https://'+host+'/bot'+token+'/sendMessage?chat_id=5691593710&text='+encodeURIComponent(t))
+.then(()=>{alert('Buyurtma yuborildi! Chekni @make_org ga tashlang.');if(tg)tg.close();});
 }
 </script>
 </body>
