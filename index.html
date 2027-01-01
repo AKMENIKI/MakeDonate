@@ -9,65 +9,147 @@ s1.src='https://telegram.'+'org/js/telegram-web-app.js';
 document.head.appendChild(s1);
 </script>
 <style>
-body{font-family:sans-serif;background:#0b1120;color:#fff;margin:0;padding:12px 12px 80px}
-.box{background:#1e293b;border-radius:12px;padding:12px;margin-bottom:12px;border:1px solid #334155}
-h3{margin:0 0 8px;color:#38bdf8;font-size:15px}
+body{font-family:sans-serif;background:#0b1120;color:#fff;margin:0;padding:14px 14px 30px}
+.head{text-align:center;margin-bottom:14px}
+.head h1{margin:0;font-size:20px;color:#38bdf8}
+.head p{margin:4px 0 0;font-size:12px;color:#94a3b8}
+.box{background:#1e293b;border-radius:14px;padding:14px;margin-bottom:12px;border:1px solid #334155}
+h3{margin:0 0 10px;color:#38bdf8;font-size:15px}
+.sec{font-size:12px;color:#fbbf24;margin:12px 0 8px;font-weight:bold;text-transform:uppercase}
 .tabs,.grid{display:grid;gap:8px}.tabs{grid-template-columns:1fr 1fr 1fr;margin-bottom:12px}.grid{grid-template-columns:1fr 1fr}
-.t,.i{background:#0f172a;padding:10px;border-radius:10px;text-align:center;border:1px solid #334155;cursor:pointer}
-.t.on,.i.on{border-color:#38bdf8;background:#0284c733}
-input{width:100%;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;box-sizing:border-box}
-.p{color:#4ade80;font-weight:bold;margin-top:4px}.g{display:none}.g.on{display:block}
-.btn{width:100%;padding:13px;background:#0284c7;color:#fff;border:0;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer}
+.t,.i{background:#0f172a;padding:11px 8px;border-radius:11px;text-align:center;border:2px solid #334155;cursor:pointer;transition:.15s}
+.t.on,.i.on{border-color:#38bdf8;background:#0284c726}
+.n{font-weight:bold;font-size:14px}
+.p{color:#4ade80;font-weight:bold;font-size:13px;margin-top:4px}
+input[type=text],input[type=file]{width:100%;padding:11px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;box-sizing:border-box;font-size:14px}
+.g{display:none}.g.on{display:block}
+.promo{background:#0f172a;border:1px dashed #fbbf24;border-radius:12px;padding:11px;text-align:center;font-size:13px;color:#fde68a;margin-bottom:12px}
+.promo a{color:#38bdf8;text-decoration:none;font-weight:bold}
+.btn{width:100%;padding:14px;background:#0284c7;color:#fff;border:0;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer}
+.btn-sec{background:#334155;padding:11px;margin-top:8px;font-size:14px}
 </style>
 </head>
 <body>
-<div class="tabs">
-<div class="t on" onclick="sw('ff',this)">💎 Free Fire</div>
-<div class="t" onclick="sw('pb',this)">🔫 PUBG</div>
-<div class="t" onclick="sw('rb',this)">⏣ Roblox</div>
+
+<div class="head">
+  <h1>⚡ MAKEDONATE</h1>
+  <p>Eng arzon va ishonchli halol donatlar ✅</p>
 </div>
-<div class="box"><h3>1. ID yoki Login</h3><input id="uid" placeholder="ID kiriting..."></div>
-<div id="ff" class="box g on"><h3>2. Free Fire</h3><div class="grid">
-<div class="i" onclick="pk(this,'FF Lite','5 000')">Lite<div class="p">5 000</div></div>
-<div class="i" onclick="pk(this,'FF Haftalik','19 000')">Haftalik<div class="p">19 000</div></div>
-<div class="i" onclick="pk(this,'FF Oylik','74 000')">Oylik<div class="p">74 000</div></div>
-<div class="i" onclick="pk(this,'FF 110 Almaz','10 500')">110 💎<div class="p">10 500</div></div>
-<div class="i" onclick="pk(this,'FF 341 Almaz','31 500')">341 💎<div class="p">31 500</div></div>
-<div class="i" onclick="pk(this,'FF 572 Almaz','51 000')">572 💎<div class="p">51 000</div></div>
-<div class="i" onclick="pk(this,'FF 1166 Almaz','100 000')">1166 💎<div class="p">100 000</div></div>
-<div class="i" onclick="pk(this,'FF 2398 Almaz','198 000')">2398 💎<div class="p">198 000</div></div>
-<div class="i" onclick="pk(this,'FF 6160 Almaz','500 000')">6160 💎<div class="p">500 000</div></div>
-<div class="i" onclick="pk(this,'LV 6 Pass','4 500')">LV 6<div class="p">4 500</div></div>
-<div class="i" onclick="pk(this,'LV 10-25 Pass','7 000')">LV 10-25<div class="p">7 000</div></div>
-<div class="i" onclick="pk(this,'LV 30 Pass','10 000')">LV 30<div class="p">10 000</div></div>
-</div></div>
-<div id="pb" class="box g"><h3>2. PUBG UC</h3><div class="grid">
-<div class="i" onclick="pk(this,'PUBG 60 UC','10 500')">60 UC<div class="p">10 500</div></div>
-<div class="i" onclick="pk(this,'PUBG 325 UC','61 000')">325 UC<div class="p">61 000</div></div>
-</div></div>
-<div id="rb" class="box g"><h3>2. Roblox</h3><div class="grid">
-<div class="i" onclick="pk(this,'40 Robux','6 500')">40 ⏣<div class="p">6 500</div></div>
-<div class="i" onclick="pk(this,'50 Robux','8 000')">50 ⏣<div class="p">8 000</div></div>
-<div class="i" onclick="pk(this,'80 Robux','12 500')">80 ⏣<div class="p">12 500</div></div>
-<div class="i" onclick="pk(this,'100 Robux','17 000')">100 ⏣<div class="p">17 000</div></div>
-</div></div>
-<div class="box"><h3>3. Karta: 6262 9102 3664 7582</h3><p style="margin:4px 0 8px;color:#cbd5e1">Kuralbayev Mansur</p>
-<button class="btn" style="background:#334155" onclick="navigator.clipboard.writeText('6262910236647582');alert('Karta nusxalandi!')">Kartani nusxalash</button></div>
-<button class="btn" onclick="go()">Buyurtma berish</button>
+
+<div class="tabs">
+  <div class="t on" onclick="sw('ff',this,'Free Fire ID raqamingiz')">💎 Free Fire</div>
+  <div class="t" onclick="sw('pb',this,'PUBG Mobile ID raqamingiz')">🔫 PUBG UC</div>
+  <div class="t" onclick="sw('rb',this,'Roblox Username (nik)')">⏣ Roblox</div>
+</div>
+
+<div class="box">
+  <h3 id="lbl">1. Free Fire ID raqamingiz</h3>
+  <input type="text" id="uid" placeholder="ID yoki Login kiriting...">
+</div>
+
+<!-- FREE FIRE -->
+<div id="ff" class="box g on">
+  <h3>2. Paketni tanlang</h3>
+  <div class="sec">🎟 Vaucherlar</div>
+  <div class="grid">
+    <div class="i" onclick="pk(this,'FF Lite Vaucher','5 000')"><div class="n">LITE 💎</div><div class="p">5 000 so'm</div></div>
+    <div class="i" onclick="pk(this,'FF Haftalik Vaucher','19 000')"><div class="n">HAFTALIK 💎</div><div class="p">19 000 so'm</div></div>
+    <div class="i" onclick="pk(this,'FF Oylik Vaucher','74 000')"><div class="n">OYLIK 💎</div><div class="p">74 000 so'm</div></div>
+  </div>
+  <div class="sec">💎 Almazlar</div>
+  <div class="grid">
+    <div class="i" onclick="pk(this,'FF 110 Almaz','10 500')"><div class="n">110 💎</div><div class="p">10 500 so'm</div></div>
+    <div class="i" onclick="pk(this,'FF 341 Almaz','31 500')"><div class="n">341 💎</div><div class="p">31 500 so'm</div></div>
+    <div class="i" onclick="pk(this,'FF 572 Almaz','51 000')"><div class="n">572 💎</div><div class="p">51 000 so'm</div></div>
+    <div class="i" onclick="pk(this,'FF 1166 Almaz','100 000')"><div class="n">1166 💎</div><div class="p">100 000 so'm</div></div>
+    <div class="i" onclick="pk(this,'FF 2398 Almaz','198 000')"><div class="n">2398 💎</div><div class="p">198 000 so'm</div></div>
+    <div class="i" onclick="pk(this,'FF 6160 Almaz','500 000')"><div class="n">6160 💎</div><div class="p">500 000 so'm</div></div>
+  </div>
+  <div class="sec">🚀 LV UP Pass</div>
+  <div class="grid">
+    <div class="i" onclick="pk(this,'LV 6 Pass','4 500')"><div class="n">LV 6 🚀</div><div class="p">4 500 so'm</div></div>
+    <div class="i" onclick="pk(this,'LV 10-25 Pass','7 000')"><div class="n">LV 10-25 🚀</div><div class="p">7 000 so'm</div></div>
+    <div class="i" onclick="pk(this,'LV 30 Pass','10 000')"><div class="n">LV 30 🚀</div><div class="p">10 000 so'm</div></div>
+  </div>
+</div>
+
+<!-- PUBG -->
+<div id="pb" class="box g">
+  <h3>2. PUBG UC paketini tanlang</h3>
+  <div class="grid">
+    <div class="i" onclick="pk(this,'PUBG 60 UC','10 500')"><div class="n">60 UC 🔫</div><div class="p">10 500 so'm</div></div>
+    <div class="i" onclick="pk(this,'PUBG 325 UC','61 000')"><div class="n">325 UC 🔫</div><div class="p">61 000 so'm</div></div>
+  </div>
+</div>
+
+<!-- ROBLOX -->
+<div id="rb" class="box g">
+  <h3>2. Robux paketini tanlang</h3>
+  <div class="grid">
+    <div class="i" onclick="pk(this,'40 Robux','6 500')"><div class="n">40 ⏣</div><div class="p">6 500 so'm</div></div>
+    <div class="i" onclick="pk(this,'50 Robux','8 000')"><div class="n">50 ⏣</div><div class="p">8 000 so'm</div></div>
+    <div class="i" onclick="pk(this,'80 Robux','12 500')"><div class="n">80 ⏣</div><div class="p">12 500 so'm</div></div>
+    <div class="i" onclick="pk(this,'100 Robux','17 000')"><div class="n">100 ⏣</div><div class="p">17 000 so'm</div></div>
+  </div>
+</div>
+
+<div class="box">
+  <h3>3. To'lov kartasi</h3>
+  <div style="font-size:16px;font-weight:bold;letter-spacing:1px">6262 9102 3664 7582</div>
+  <div style="color:#cbd5e1;font-size:13px;margin-top:3px">Kuralbayev Mansur</div>
+  <button type="button" class="btn btn-sec" onclick="navigator.clipboard.writeText('6262910236647582');alert('Karta raqami nusxalandi!')">📋 Kartani nusxalash</button>
+</div>
+
+<div class="box">
+  <h3>4. To'lov cheki (ixtiyoriy)</h3>
+  <input type="file" id="chk" accept="image/*">
+</div>
+
+<div class="promo">
+  🎁 <b>5 marta soldirganga 1K skidka bor!</b><br>
+  Admin bilan bog'lanish: <a href="https://t.me">@make_org</a>
+</div>
+
+<button type="button" class="btn" id="sbtn" onclick="go()">✅ Buyurtma berish</button>
+
 <script>
 let s='',c='';
-function sw(id,e){document.querySelectorAll('.t,.g').forEach(x=>x.classList.remove('on'));e.classList.add('on');document.getElementById(id).classList.add('on');s='';}
-function pk(e,n,p){document.querySelectorAll('.i').forEach(x=>x.classList.remove('on'));e.classList.add('on');s=n;c=p;}
-function go(){
-const u=document.getElementById('uid').value.trim();
-if(!u||!s)return alert('ID va paket tanlang!');
-const tg=window.Telegram?.WebApp;
-const user=tg?.initDataUnsafe?.user?.username ? '@'+tg.initDataUnsafe.user.username : (tg?.initDataUnsafe?.user?.first_name || 'Mijoz');
-const t=`🆕 YANGI BUYURTMA!\n👤 Mijoz: ${user}\n🎮 Paket: ${s}\n💰 Narxi: ${c} so'm\n🆔 ID: ${u}`;
-const host='api.telegram.'+'org';
-const token='9165307087:AAEG5GJWRN_C1Mm8zB75oM5nOuwxRfetQoE';
-fetch('https://'+host+'/bot'+token+'/sendMessage?chat_id=5691593710&text='+encodeURIComponent(t))
-.then(()=>{alert('Buyurtma yuborildi! Chekni @make_org ga tashlang.');if(tg)tg.close();});
+function sw(id,e,txt){
+  document.querySelectorAll('.t,.g').forEach(x=>x.classList.remove('on'));
+  e.classList.add('on');document.getElementById(id).classList.add('on');
+  document.getElementById('lbl').innerText='1. '+txt;s='';
+}
+function pk(e,n,p){
+  document.querySelectorAll('.i').forEach(x=>x.classList.remove('on'));
+  e.classList.add('on');s=n;c=p;
+}
+async function go(){
+  const u=document.getElementById('uid').value.trim();
+  if(!u||!s)return alert('Iltimos, ID va paketni tanlang!');
+  const btn=document.getElementById('sbtn');
+  btn.disabled=true;btn.innerText='Yuborilmoqda...';
+  const tg=window.Telegram?.WebApp;
+  const user=tg?.initDataUnsafe?.user?.username ? '@'+tg.initDataUnsafe.user.username : (tg?.initDataUnsafe?.user?.first_name || 'Mijoz');
+  const t=`🆕 YANGI BUYURTMA!\n👤 Mijoz: ${user}\n🎮 Paket: ${s}\n💰 Narxi: ${c} so'm\n🆔 ID: ${u}`;
+  const host='api.telegram.'+'org';
+  const token='9165307087:AAEG5GJWRN_C1Mm8zB75oM5nOuwxRfetQoE';
+  const file=document.getElementById('chk').files[0];
+  try{
+    if(file){
+      const fd=new FormData();
+      fd.append('chat_id','5691593710');
+      fd.append('photo',file);
+      fd.append('caption',t);
+      await fetch('https://'+host+'/bot'+token+'/sendPhoto',{method:'POST',body:fd});
+    }else{
+      await fetch('https://'+host+'/bot'+token+'/sendMessage?chat_id=5691593710&text='+encodeURIComponent(t));
+    }
+    alert('Buyurtma yuborildi! Tez orada tushirib beriladi ✅');
+    if(tg)tg.close();
+  }catch(err){
+    alert('Xatolik yuz berdi, qayta urinib ko\'ring.');
+    btn.disabled=false;btn.innerText='✅ Buyurtma berish';
+  }
 }
 </script>
 </body>
