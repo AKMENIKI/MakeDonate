@@ -6,7 +6,7 @@
 <script>const s1=document.createElement('script');s1.src='https://telegram.'+'org/js/telegram-web-app.js';document.head.appendChild(s1);</script>
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
-body{background:#090d16;color:#fff;margin:0;padding:12px 12px 75px}
+body{background:#090d16;color:#fff;margin:0;padding:12px 12px 80px}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .uinfo{display:flex;align-items:center;gap:10px}
 .ava{width:42px;height:42px;border-radius:50%;background:#0284c7;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden}
@@ -15,17 +15,17 @@ body{background:#090d16;color:#fff;margin:0;padding:12px 12px 75px}
 .btn-b{background:#2563eb;color:#fff;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
-.sub{background:#131b2e;border:1px solid #1f2b42;color:#fff;padding:11px;border-radius:12px;text-align:center;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer}
+.sub{background:#131b2e;border:1px solid #1f2b42;color:#fff;padding:11px;border-radius:12px;text-align:center;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;display:block}
 .ban{background:linear-gradient(135deg,#172554,#0f172a);border:1px solid #1e3a8a;border-radius:16px;padding:14px;margin-bottom:14px}
 .gc{background:#131b2e;border:2px solid #1f2b42;border-radius:14px;padding:8px;text-align:center;cursor:pointer}
 .gc.on{border-color:#38bdf8;background:#1e293b}
-.gi{height:65px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:5px}
+.gi{height:60px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:5px}
 .box{background:#131b2e;border:1px solid #1f2b42;border-radius:14px;padding:12px;margin-bottom:12px}
 .pi{background:#090d16;border:1px solid #1f2b42;border-radius:10px;padding:10px;text-align:center;cursor:pointer}
 .pi.on{border-color:#38bdf8;background:#0284c726}
 input{width:100%;padding:10px;border-radius:9px;border:1px solid #263147;background:#090d16;color:#fff;margin-bottom:8px}
 .btn{width:100%;padding:13px;background:#2563eb;color:#fff;border:0;border-radius:11px;font-weight:700;font-size:15px;cursor:pointer}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0d1322;border-top:1px solid #1f2b42;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 2px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0d1322;border-top:1px solid #1f2b42;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 2px;z-index:99}
 .ni{text-align:center;color:#64748b;font-size:10px;cursor:pointer}.ni.on{color:#38bdf8;font-weight:700}
 .pg{display:none}.pg.on{display:block}
 </style>
@@ -38,7 +38,7 @@ input{width:100%;padding:10px;border-radius:9px;border:1px solid #263147;backgro
 </div>
 
 <div id="p0" class="pg on">
-  <div class="bal"><div><div style="font-size:11px;color:#64748b">KARTA ORQALI TO'LOV</div><div style="font-size:20px;font-weight:800">0 so'm</div></div><button class="btn-b" onclick="tab(2)">+ Karta & Chek</button></div>
+  <div class="bal"><div><div style="font-size:11px;color:#64748b">KARTA ORQALI TO'LOV</div><div style="font-size:20px;font-weight:800">0 so'm</div></div><button type="button" class="btn-b" onclick="tab(2)">+ Karta & Chek</button></div>
   <div class="g2">
     <div class="sub" onclick="alert('🎁 5 marta soldirganga 1K skidka bor!')">🎟 Promokodlar</div>
     <a class="sub" href="https://t.me">🎧 Yordam (@make_org)</a>
@@ -48,7 +48,7 @@ input{width:100%;padding:10px;border-radius:9px;border:1px solid #263147;backgro
     <h3 style="margin:8px 0;font-size:15px">Sevimli o'yinlaringiz uchun tez, xavfsiz va qulay top-up 🤖</h3>
     <div style="font-size:11px;color:#cbd5e1">🛡 Tezkor • 🔒 Ishonchli • ⚡ 24/7</div>
   </div>
-  <div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>Ommabop o'yinlar</b><span style="color:#38bdf8;font-size:12px" onclick="tab(1)">Barchasi</span></div>
+  <div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>Ommabop o'yinlar</b><span style="color:#38bdf8;font-size:12px;cursor:pointer" onclick="tab(1)">Barchasi</span></div>
   <div class="g3">
     <div class="gc on" onclick="sg('ff',this)"><div class="gi" style="background:#c2410c">🔥</div><b>Free Fire</b></div>
     <div class="gc" onclick="sg('pb',this)"><div class="gi" style="background:#a16207">🔫</div><b>PUBG</b></div>
@@ -93,10 +93,10 @@ input{width:100%;padding:10px;border-radius:9px;border:1px solid #263147;backgro
   </div>
 </div>
 
-<div id="p1" class="pg"><div class="box"><h4 style="color:#38bdf8">Barcha o'yinlar</h4><p>1. 💎 Free Fire (Almaz, Vaucher, LV Pass)<br>2. 🔫 PUBG Mobile (UC)<br>3. ⏣ Roblox (Robux)</p><button class="btn" onclick="tab(0)">Buyurtma berishga o'tish</button></div></div>
-<div id="p2" class="pg"><div class="box"><h4 style="color:#38bdf8">💳 To'lov kartasi</h4><p><b>6262 9102 3664 7582</b><br>Kuralbayev Mansur</p><button class="btn" onclick="navigator.clipboard.writeText('6262910236647582');alert('Nusxalandi!')">📋 Kartani nusxalash</button></div></div>
+<div id="p1" class="pg"><div class="box"><h4 style="color:#38bdf8">Barcha o'yinlar</h4><p>1. 💎 Free Fire (Almaz, Vaucher, LV Pass)<br>2. 🔫 PUBG Mobile (UC)<br>3. ⏣ Roblox (Robux)</p><button type="button" class="btn" onclick="tab(0)">Buyurtma berishga o'tish</button></div></div>
+<div id="p2" class="pg"><div class="box"><h4 style="color:#38bdf8">💳 To'lov kartasi</h4><p><b>6262 9102 3664 7582</b><br>Kuralbayev Mansur</p><button type="button" class="btn" onclick="navigator.clipboard.writeText('6262910236647582');alert('Nusxalandi!')">📋 Kartani nusxalash</button></div></div>
 <div id="p3" class="pg"><div class="box"><h4 style="color:#38bdf8">🕒 Buyurtmalar tarixi</h4><div id="ol" style="font-size:13px;color:#94a3b8">Hozircha buyurtmalar yo'q.</div></div></div>
-<div id="p4" class="pg"><div class="box"><h4 style="color:#38bdf8">👤 Shaxsiy kabinet</h4><p>🎁 <b>5 marta soldirganga 1K skidka bor!</b></p><a class="sub" style="display:block" href="https://t.me">📩 Admin: @make_org</a></div></div>
+<div id="p4" class="pg"><div class="box"><h4 style="color:#38bdf8">👤 Shaxsiy kabinet</h4><p>🎁 <b>5 marta soldirganga 1K skidka bor!</b></p><a class="sub" href="https://t.me">📩 Admin: @make_org</a></div></div>
 
 <div class="nav">
   <div class="ni on" onclick="tab(0)">🏠<br>Asosiy</div>
@@ -114,7 +114,7 @@ setTimeout(()=>{
     window.Telegram.WebApp.expand();
     document.getElementById('unm').innerText=u.first_name||'Mijoz';
     document.getElementById('utg').innerText=u.username?'@'+u.username:'';
-    if(u.photo_url)document.getElementById('ava').innerHTML=`<img src="${u.photo_url}">`;
+    if(u.photo_url)document.getElementById('ava').innerHTML='<img src="'+u.photo_url+'">';
     else document.getElementById('ava').innerText=(u.first_name||'M')[0];
   }
   ro();
