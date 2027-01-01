@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MakeDonate - Donat Xizmati</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        body { font-family: sans-serif; background: #0b1120; color: #f8fafc; margin: 0; padding: 14px; padding-bottom: 85px; }
+        .header { text-align: center; margin-bottom: 14px; }
+        .header h1 { margin: 0; font-size: 20px; color: #38bdf8; }
+        .header p { margin: 4px 0 0; font-size: 12px; color: #94a3b8; }
+        .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+        .tab { flex: 1; padding: 10px 6px; background: #1e293b; border: 1px solid #334155; border-radius: 10px; color: #cbd5e1; font-weight: bold; font-size: 13px; text-align: center; cursor: pointer; }
+        .tab.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+        .card { background: #1e293b; border-radius: 14px; padding: 14px; margin-bottom: 14px; border: 1px solid #334155; }
+        .card h2 { margin: 0 0 10px; font-size: 15px; color: #38bdf8; }
+        input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; box-sizing: border-box; }
+        .section-title { font-size: 13px; color: #fbbf24; margin: 12px 0 8px; font-weight: bold; text-transform: uppercase; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+        .item { background: #0f172a; padding: 12px 8px; border-radius: 11px; text-align: center; cursor: pointer; border: 2px solid #334155; transition: 0.15s; }
+        .item.active { border-color: #38bdf8; background: #0284c726; }
+        .item-name { font-size: 14px; font-weight: bold; }
+        .price { color: #4ade80; font-weight: bold; font-size: 14px; margin-top: 5px; }
+        .promo { background: linear-gradient(90deg, #1e293b, #0f172a); border: 1px dashed #fbbf24; border-radius: 12px; padding: 12px; text-align: center; font-size: 13px; color: #fde68a; margin-top: 10px; }
+        .promo a { color: #38bdf8; text-decoration: none; font-weight: bold; }
+        .game-panel { display: none; }
+        .game-panel.active { display: block; }
+        .footer-btn { position: fixed; bottom: 0; left: 0; right: 0; background: #0b1120; padding: 12px 14px; border-top: 1px solid #1e293b; }
+        .btn { width: 100%; padding: 14px; background: #0284c7; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>⚡ MAKEDONATE</h1>
+        <p>Eng arzon va ishonchli halol donatlar ✅</p>
+    </div>
+
+    <div class="tabs">
+        <div class="tab active" onclick="switchGame('ff', this)">💎 Free Fire</div>
+        <div class="tab" onclick="switchGame('pubg', this)">🔫 PUBG UC</div>
+        <div class="tab" onclick="switchGame('roblox', this)">⏣ Roblox</div>
+    </div>
+
+    <div class="card">
+        <h2 id="idLabel">1. Free Fire ID raqamingiz</h2>
+        <input type="text" id="playerId" placeholder="ID yoki Login kiriting...">
+    </div>
+
+    <!-- FREE FIRE -->
+    <div id="ff" class="game-panel active">
+        <div class="card">
+            <h2>2. Paketni tanlang</h2>
+            <div class="section-title">🎟 Vaucherlar</div>
+            <div class="grid">
+                <div class="item" onclick="selectItem(this, 'Free Fire: Lite Vaucher', '5 000 so\'m')"><div class="item-name">LITE 💎</div><div class="price">5 000 so'm</div></div>
+                <div class="item" onclick="selectItem(this, 'Free Fire: Haftalik Vaucher', '19 000 so\'m')"><div class="item-name">HAFTALIK 💎</div><div class="price">19 000 so'm</div></div>
+                <div class="item" onclick="selectItem(this, 'Free Fire: Oylik Vaucher', '74 000 so\'m')"><div class="item-name">OYLIK 💎</div><div class="price">74 000 so'm</div></div>
+            </div>
+
+            <div class="section-title">💎 Almazlar</div>
+            <div class="grid">
+                <div class="item" onclick="selectItem(this, 'Free Fire: 110 Almaz', '10 500 so\'m')"><div class="item-name">110 💎</div><div class="price">10 500 so'm</div></div>
+                <div class="item" onclick="selectItem(this, 'Free Fire: 341 Almaz', '31 500 so\'m')"><div class="item-name">341 💎</div><div class="price">31 500 so'm</div></div>
+                <div class="item" onclick="selectItem(this, 'Free Fire: 572 Almaz', '51 000 so\'m')"><div class="item-name">572 💎</div><div class="price">51 000 so'm</div></div>
+                <div class="item" onclick="selectItem(this, 'Free Fire: 1166 Almaz', '100 000 so\'m')"><div class="item-name">1166 💎</div><div class="price">100 000 so'm</div></div>
+                <div class="item" onclick="selectItem(this, 'Free Fire: 2398 Almaz', '198 000 so\'m')"><div class="item-name">2398 💎</div><div class="price">198 000 so'm</div></div>
+                <div class="item" onclick="selectItem(this, 'Free Fire: 6160 Almaz', '500 000 so\'m')"><div class="item-name">6160 💎</div><div class="price">500 000 so'm</div></div>
+            </div>
+
+            <div class="section-title">🚀 LV UP Pass</div>
+            <div class="grid">
+                <div class="item" onclick="selectItem(this, 'Free Fire: LV 6 Pass', '4 500 so\'m')"><div class="item-name">LV 6</div><div class="price">4 500 so'm</div></div>
+                <div class="item" onclick="selectItem(this, 'Free Fire: LV 10-25 Pass', '7 000 so\'m')"><div class="item-name">LV 10-25</div><div class="price">7 000 so'm</div></div>
+                <div class="item" onclick="selectItem(this, 'Free Fire: LV 30 Pass', '10 000 so\'m')"><div class="item-name">LV 30</div><div class="price">10 000 so'm</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PUBG -->
+    <div id="pubg" class="game-panel">
+        <div class="card">
+            <h2>2. PUBG UC paketini tanlang</h2>
+            <div class="grid">
+                <div class="item" onclick="selectItem(this, 'PUBG: 60 UC', '10 500 so\'m')"><div class="item-name">60 UC 🔫</div><div class="price">10 500 so'm</div></div>
+                <div class="item" onclick="selectItem(this, 'PUBG: 325 UC', '61 000 so\'m')"><div class="item-name">325 UC 🔫</div><div class="price">61 000 so'm</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ROBLOX -->
+    <div id="roblox" class="game-panel">
+        <div class="card">
+            <h2>2. Robux paketini tanlang</h2>
+            <div class="grid">
+                <div class="item" onclick="selectItem(this, 'Roblox: 40 Robux', '6 500 so\'m')"><div class="item-name">40 ⏣</div><div class="price">6 500 so'm</div></div>
+                <div class="item" onclick="selectItem(this, 'Roblox: 50 Robux', '8 000 so\'m')"><div class="item-name">50 ⏣</div><div class="price">8 000 so'm</div></div>
+                <div class="item" onclick="selectItem(this, 'Roblox: 80 Robux', '12 500 so\'m')"><div class="item-name">80 ⏣</div><div class="price">12 500 so'm</div></div>
+                <div class="item" onclick="selectItem(this, 'Roblox: 100 Robux', '17 000 so\'m')"><div class="item-name">100 ⏣</div><div class="price">17 000 so'm</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="promo">
+        🎁 <b>5 marta soldirganga 1K skidka bor!</b><br>
+        Murojaat uchun: <a href="https://t.me">@make_org</a>
+    </div>
+
+    <div class="footer-btn">
+        <button class="btn" onclick="sendOrder()">Buyurtma berish</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        let selectedPack = "";
+        let selectedPrice = "";
+
+        function switchGame(game, el) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(game).classList.add('active');
+            document.querySelectorAll('.item').forEach(i => i.classList.remove('active'));
+            selectedPack = "";
+            selectedPrice = "";
+
+            const labels = {
+                ff: "1. Free Fire ID raqamingiz",
+                pubg: "1. PUBG Mobile ID raqamingiz",
+                roblox: "1. Roblox Username (nik) kiriting"
+            };
+            document.getElementById('idLabel').innerText = labels[game];
+        }
+
+        function selectItem(el, pack, price) {
+            document.querySelectorAll('.item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+            selectedPack = pack;
+            selectedPrice = price;
+        }
+
+        function sendOrder() {
+            const id = document.getElementById('playerId').value.trim();
+            if (!id) { alert("Iltimos, ID yoki nik kiriting!"); return; }
+            if (!selectedPack) { alert("Iltimos, paketni tanlang!"); return; }
+
+            const data = JSON.stringify({ id: id, pack: selectedPack, price: selectedPrice });
+            tg.sendData(data);
+        }
+    </script>
+</body>
+</html>
